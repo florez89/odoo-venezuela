@@ -58,7 +58,8 @@ class AccountTax(models.Model):
         if type_model == "account.move.line":
             rate = invoice.foreign_inverse_rate
         if type_model == "sale.order.line":
-            rate = order.foreign_inverse_rate
+            # The field comes from l10n_ve_sale, which is not a dependency.
+            rate = order.foreign_inverse_rate if "foreign_inverse_rate" in order._fields else 0
 
         float_igtf_percentage = self.env.company.igtf_percentage
 
